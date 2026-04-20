@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>RikkeiMall</title>
+
+    <style>
+        body.light {
+            background: white;
+            color: black;
+        }
+
+        body.dark {
+            background: #121212;
+            color: white;
+        }
+
+        button{
+            padding:10px;
+            margin:5px;
+        }
+    </style>
+</head>
+
+<body th:class="${theme}">
+
+<h1>RikkeiMall - Dark Mode Demo</h1>
+
+<p>Current theme: <b th:text="${theme}"></b></p>
+
+<form action="/change-theme" method="post">
+    <input type="hidden" name="theme" value="light"/>
+    <button>Light Mode</button>
+</form>
+
+<form action="/change-theme" method="post">
+    <input type="hidden" name="theme" value="dark"/>
+    <button>Dark Mode</button>
+</form>
+
+</body>
+</html>

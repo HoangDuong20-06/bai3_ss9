@@ -1,0 +1,39 @@
+Phần 1: Xác định công cụ (Cookie hay Session?)
+Lựa chọn: Kết hợp cả hai.
+
+Sử dụng Session cho Bài 1 (Giỏ hàng).
+
+Sử dụng Cookie cho Bài 2 (Lưu tên khách hàng).
+
+Giải thích tại sao không dùng cái còn lại:
+
+Tại sao không dùng Cookie cho Giỏ hàng? * Bảo mật: Giỏ hàng liên quan đến giá tiền và số lượng sản phẩm. Nếu lưu ở Cookie (phía trình duyệt),
+người dùng có thể dùng công cụ để sửa đổi giá trị trước khi thanh toán.
+
+Giới hạn dung lượng: Cookie chỉ cho phép lưu tối đa khoảng 4KB. Nếu khách hàng mua hàng trăm món đồ, dữ liệu sẽ vượt quá giới hạn.
+
+Tại sao không dùng Session cho tên khách hàng? * Tính bền vững: Session sẽ biến mất ngay khi người dùng đóng trình duyệt (nếu không cấu hình thêm).
+Để hệ thống nhận diện được "Chào khách cũ" sau vài ngày,
+chúng ta cần Cookie vì nó có thể tồn tại lâu dài (Persistent Cookie) trên máy tính người dùng.
+
+Phần 2: Thiết kế giải pháp chặn bẫy XSS (Cross-Site Scripting)
+Để ngăn chặn Hacker dùng mã JavaScript độc hại đánh cắp dữ liệu (như document.cookie), bạn cần thực hiện các biện pháp sau:
+
+Sử dụng Flag HttpOnly:
+
+Đây là cách quan trọng nhất. Khi bạn set Cookie với thuộc tính HttpOnly, mã JavaScript chạy trên trình duyệt sẽ không thể truy cập vào Cookie đó.
+
+Ngay cả khi trang web của bạn có lỗ hổng XSS, Hacker cũng không thể dùng lệnh alert(document.cookie) để lấy Token hay dữ liệu nhạy cảm.
+
+Sử dụng Flag Secure:
+
+Chỉ cho phép Cookie được gửi qua giao thức HTTPS. Điều này ngăn chặn việc đánh cắp dữ liệu trên đường truyền (Man-in-the-middle).
+
+Sử dụng Flag SameSite (Strict hoặc Lax):
+
+Ngăn chặn Cookie bị gửi kèm trong các request từ trang web lạ, giúp chống lại các cuộc tấn công CSRF (Cross-Site Request Forgery) nhắm vào phiên làm việc.
+
+Mã hóa (Encoding) dữ liệu đầu ra:
+
+Luôn sử dụng các công cụ của Spring (như Thymeleaf hoặc các hàm Encode) để biến các ký tự đặc biệt như < thành &lt; và > thành &gt;.
+Điều này khiến mã độc của Hacker chỉ hiển thị dưới dạng văn bản thuần túy thay vì được trình duyệt thực thi như một đoạn script.
